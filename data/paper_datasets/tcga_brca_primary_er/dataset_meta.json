@@ -1,0 +1,119 @@
+{
+  "generated_at_utc": "2026-12-08T22:27:21.779285+00:00",
+  "source": "NCI GDC API (TCGA-BRCA)",
+  "gdc_api_base": "https://api.gdc.cancer.gov",
+  "gdc_data_release": {
+    "data_release": "Data Release 46.0 - August 10, 2026",
+    "data_release_version": {
+      "major": 46,
+      "minor": 0,
+      "release_date": "2026-08-10"
+    },
+    "commit": "8f7c2a51ab0084b216ad1b62a3fae8b945439c53",
+    "tag": "8.5.0",
+    "version": 1
+  },
+  "gdc_data_release_note": "Data Release 46.0 - August 10, 2026",
+  "file_query_filters": {
+    "op": "and",
+    "content": [
+      {
+        "op": "in",
+        "content": {
+          "field": "cases.project.project_id",
+          "value": [
+            "TCGA-BRCA"
+          ]
+        }
+      },
+      {
+        "op": "in",
+        "content": {
+          "field": "files.data_type",
+          "value": [
+            "Gene Expression Quantification"
+          ]
+        }
+      },
+      {
+        "op": "in",
+        "content": {
+          "field": "files.experimental_strategy",
+          "value": [
+            "RNA-Seq"
+          ]
+        }
+      },
+      {
+        "op": "in",
+        "content": {
+          "field": "analysis.workflow_type",
+          "value": [
+            "STAR - Counts"
+          ]
+        }
+      },
+      {
+        "op": "in",
+        "content": {
+          "field": "cases.samples.sample_type",
+          "value": [
+            "Primary Tumor"
+          ]
+        }
+      }
+    ]
+  },
+  "file_query_sort": "file_id:asc",
+  "selection_rules": [
+    "files with exactly one case and one sample, of the requested sample type(s)",
+    "one file per case: lowest sample barcode, then lowest file UUID",
+    "ER label from breast_carcinoma_estrogen_receptor_status in the BCR clinical XML; only Positive (1) and Negative (0) kept"
+  ],
+  "sample_types": [
+    "Primary Tumor"
+  ],
+  "sample_cap": null,
+  "value_column": "tpm_unstranded",
+  "gene_model": "GENCODE v36 (GDC harmonized STAR - Counts)",
+  "gene_types": [
+    "protein_coding"
+  ],
+  "expression_log_norm": "log2_1p",
+  "expression_processing_order": [
+    "drop STAR summary rows (N_*)",
+    "keep gene_type in ['protein_coding']",
+    "log transform: log2_1p",
+    "drop genes constant across the cohort",
+    "variance filter over all samples: off"
+  ],
+  "status_counts": {
+    "included": 1044,
+    "excluded_er_missing": 48,
+    "duplicate_case": 16,
+    "excluded_er_not_positive_or_negative": 2,
+    "excluded_no_clinical_xml": 1
+  },
+  "n_files_returned": 1111,
+  "n_cases_selected": 1095,
+  "n_cases_labeled": 1044,
+  "class_counts_er_positive": {
+    "0": 237,
+    "1": 807
+  },
+  "n_genes_annotation": 60660,
+  "n_genes_after_gene_type_filter": 19962,
+  "n_genes_constant_dropped": 443,
+  "n_genes_written": 19519,
+  "n_missing_values": 0,
+  "float_format": "%.6g",
+  "expression_file": "expression.tsv",
+  "labels_file": "labels_er.tsv",
+  "genes_file": "genes.tsv",
+  "files_manifest": "files_manifest.tsv",
+  "sha256": {
+    "expression.tsv": "ab046dff1041c8a9e8bf4c8837327710c70be400a0354f3d467f217a76b77b16",
+    "labels_er.tsv": "65a5093b1b7e5c4aeeb1d3b81e5f62a5f12d309a7878225321a42cd52b14f980"
+  },
+  "command": "scripts\\paper\\fetch_tcga_brca_er.py --out-dir C:\\Users\\jbaut\\github-work\\biomarker_identifier\\data\\paper_datasets\\tcga_brca_primary_er --reuse-cache"
+}

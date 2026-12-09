@@ -122,6 +122,11 @@ data/paper_datasets/tcga_brca/gdc_raw/tcga_gene_expression_BRCA_520_samples.csv
 data/external_sources/tcga/tcga_gene_expression_BRCA_*.csv
 data/paper_datasets/tcga_brca/gdc_raw/tcga_gene_expression_BRCA_*_samples.csv
 data/paper_datasets/tcga_brca_smoke_200/gdc_raw/tcga_gene_expression_BRCA_*_samples.csv
+# Raw GDC caches written by scripts/paper/fetch_tcga_brca_er.py (any --out-dir)
+data/paper_datasets/**/gdc_raw/tcga_gene_expression_BRCA_*_samples.csv
+data/paper_datasets/**/gdc_raw/expression_raw_*_samples.pkl
+data/paper_datasets/**/gdc_raw/clinical_er_cache.json
+data/paper_datasets/**/gdc_raw/star_*/
 backend/data/raw/tcga_gene_expression_BRCA_*_samples.csv
 backend/data/raw/tmp*.csv
 backend/data/uploads/**/*.csv

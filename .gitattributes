@@ -1,0 +1,3 @@
+# Keep the paper scripts byte-identical on every platform, so their SHA-256 hashes
+# match the ones recorded in the result files (see scripts/paper/README.md).
+scripts/paper/*.py -text

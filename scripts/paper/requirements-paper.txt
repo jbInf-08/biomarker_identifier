@@ -1,0 +1,13 @@
+# Library versions for regenerating the paper's results with scripts/paper/.
+# These match biomarker_identifier/requirements.txt. With them, reproduce.py gives
+# the reported 466-sample held-out AUC exactly; newer scikit-learn/XGBoost
+# releases move it in the third decimal.
+numpy==1.25.2
+pandas==2.1.3
+scipy==1.11.4
+scikit-learn==1.3.2
+xgboost==2.0.2
+shap==0.44.1
+requests
+mygene==3.2.2
+gseapy==1.3.2
