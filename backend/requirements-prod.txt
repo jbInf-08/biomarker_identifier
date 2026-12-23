@@ -14,10 +14,13 @@ websockets==16.1.1
 sqlalchemy==2.0.51
 alembic==1.18.5
 psycopg2-binary==2.9.12
-redis==5.0.1
+redis==6.4.0
 
 # Background tasks and job queue
-celery==5.6.3
+# The [redis] extra is what ties the redis pin above to the kombu that celery
+# pulls in. Without it pip paired redis 5.0.1 with kombu 5.7.0, which refuses to
+# talk to redis-py older than 6.1, and every task call failed at runtime.
+celery[redis]==5.6.3
 flower==2.0.1
 
 # Data processing and analysis
@@ -66,6 +69,10 @@ jinja2==3.1.6
 # HTTP requests and API clients
 requests==2.34.2
 httpx==0.28.1
+# app/services/monitoring_service.py imports this at startup. It used to arrive
+# only by way of datasets -> fsspec[http]; datasets 5.2.0 dropped that extra and
+# the app could no longer be imported.
+aiohttp==3.14.5
 
 # Data validation and processing
 openpyxl==3.1.5
@@ -74,11 +81,13 @@ python-dotenv==1.2.2
 # Security and authentication
 python-jose[cryptography]==3.5.0
 passlib[bcrypt]==1.7.4
-cryptography==48.0.1
+cryptography==51.0.1
 
 # Logging and monitoring
 structlog==26.1.0
 prometheus-client==0.26.0
+# Also imported by monitoring_service.py; otherwise only present via accelerate.
+psutil==7.2.2
 
 # Configuration management
 pyyaml==6.0.3
@@ -112,16 +121,16 @@ anndata==0.13.2
 gprofiler-official==1.0.0
 
 # Clinical data integration
-pymongo==4.17.0
+pymongo==4.20.3
 
 # Image processing
-pillow==12.3.0
+pillow==13.0.0
 
 # Gene annotation
 mygene==3.2.2
 
 # NLP for literature
-nltk==3.10.0
+nltk==3.10.4
 
 # Production WSGI
 gunicorn==23.0.0

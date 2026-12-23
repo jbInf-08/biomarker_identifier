@@ -694,7 +694,9 @@ def real_database():
 
     from app.core.database import Base
 
-    db_path = Path(tempfile.gettempdir()) / "real_test_biomarker.db"
+    # One file per xdist worker: a shared name lets one worker delete the database
+    # another is still using ("disk I/O error").
+    db_path = Path(tempfile.gettempdir()) / f"real_test_biomarker_{_worker}.db"
     if db_path.exists():
         db_path.unlink()
 
