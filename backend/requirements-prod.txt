@@ -81,7 +81,7 @@ python-dotenv==1.2.2
 # Security and authentication
 python-jose[cryptography]==3.5.0
 passlib[bcrypt]==1.7.4
-cryptography==48.0.1
+cryptography==51.0.1
 
 # Logging and monitoring
 structlog==26.1.0
@@ -121,16 +121,16 @@ anndata==0.13.2
 gprofiler-official==1.0.0
 
 # Clinical data integration
-pymongo==4.17.0
+pymongo==4.20.3
 
 # Image processing
-pillow==12.3.0
+pillow==13.0.0
 
 # Gene annotation
 mygene==3.2.2
 
 # NLP for literature
-nltk==3.10.0
+nltk==3.10.4
 
 # Production WSGI
 gunicorn==23.0.0
