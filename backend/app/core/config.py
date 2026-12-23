@@ -199,6 +199,10 @@ class Settings(BaseSettings):
     def assemble_db_connection(cls, v: Optional[str]) -> str:
         """Assemble database URL from components."""
         if isinstance(v, str) and v.strip():
+            # Name the driver this project installs. A bare postgresql:// means
+            # psycopg2 in SQLAlchemy 2.0 but psycopg (not installed) in 2.1.
+            if v.startswith("postgresql://"):
+                return v.replace("postgresql://", "postgresql+psycopg2://", 1)
             return v
         # Return default when not set or empty
         return "sqlite:///./biomarker_app.db"
