@@ -66,6 +66,10 @@ jinja2==3.1.6
 # HTTP requests and API clients
 requests==2.34.2
 httpx==0.28.1
+# app/services/monitoring_service.py imports this at startup. It used to arrive
+# only by way of datasets -> fsspec[http]; datasets 5.2.0 dropped that extra and
+# the app could no longer be imported.
+aiohttp==3.14.5
 
 # Data validation and processing
 openpyxl==3.1.5
@@ -79,6 +83,8 @@ cryptography==48.0.1
 # Logging and monitoring
 structlog==26.1.0
 prometheus-client==0.26.0
+# Also imported by monitoring_service.py; otherwise only present via accelerate.
+psutil==7.2.2
 
 # Configuration management
 pyyaml==6.0.3
