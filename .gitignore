@@ -32,9 +32,6 @@ ml_env/
 .env.prod
 .env.production
 
-# Local agent / editor config
-.claude/
-
 # Installers (use Docker or package managers; do not commit)
 *.msi
 
