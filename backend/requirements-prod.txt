@@ -14,10 +14,13 @@ websockets==16.1.1
 sqlalchemy==2.0.51
 alembic==1.18.5
 psycopg2-binary==2.9.12
-redis==5.0.1
+redis==6.4.0
 
 # Background tasks and job queue
-celery==5.6.3
+# The [redis] extra is what ties the redis pin above to the kombu that celery
+# pulls in. Without it pip paired redis 5.0.1 with kombu 5.7.0, which refuses to
+# talk to redis-py older than 6.1, and every task call failed at runtime.
+celery[redis]==5.6.3
 flower==2.0.1
 
 # Data processing and analysis
