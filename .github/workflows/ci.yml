@@ -142,7 +142,12 @@ jobs:
         export REDIS_URL="redis://localhost:6379/0"
         export SECRET_KEY="test-secret-key"
         export DEBUG=True
-        alembic upgrade head || python -c "from app.core.database import engine, Base; Base.metadata.create_all(bind=engine)"
+        # No create_all fallback. It used to hide a chain that could not build a
+        # database at all: the baseline revision created nothing, so this step
+        # failed every run and fell through to create_all, and the suite then
+        # tested a schema the migrations had never produced.
+        alembic upgrade head
+        python scripts/check_migrated_schema.py
     
     - name: Run unit tests (parallel)
       run: |

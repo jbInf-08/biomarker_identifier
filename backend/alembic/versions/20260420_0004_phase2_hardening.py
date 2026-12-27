@@ -28,7 +28,8 @@ def upgrade() -> None:
         op.create_table(
             "spark_jobs",
             sa.Column("id", sa.String(36), primary_key=True),
-            sa.Column("user_id", sa.String(36), sa.ForeignKey("users.id"), nullable=True),
+            # sa.UUID(), not String(36) -- see the note in revision 0002.
+            sa.Column("user_id", sa.UUID(), sa.ForeignKey("users.id"), nullable=True),
             sa.Column("tenant_id", sa.String(), sa.ForeignKey("tenants.id"), nullable=True),
             sa.Column("app_path", sa.String(500), nullable=False),
             sa.Column("app_args", sa.JSON(), nullable=True),
@@ -54,7 +55,8 @@ def upgrade() -> None:
             sa.Column("framework", sa.String(32), nullable=False),
             sa.Column("control_code", sa.String(80), nullable=False),
             sa.Column("title", sa.String(255), nullable=False),
-            sa.Column("owner_user_id", sa.String(36), sa.ForeignKey("users.id"), nullable=True),
+            # sa.UUID(), not String(36) -- see the note in revision 0002.
+            sa.Column("owner_user_id", sa.UUID(), sa.ForeignKey("users.id"), nullable=True),
             sa.Column("status", sa.String(20), nullable=False, server_default="open"),
             sa.Column("evidence_link", sa.String(1024), nullable=True),
             sa.Column("notes", sa.Text(), nullable=True),
