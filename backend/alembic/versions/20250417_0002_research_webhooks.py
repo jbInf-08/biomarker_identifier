@@ -43,6 +43,17 @@ def upgrade() -> None:
             sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now()),
         )
         op.create_index("ix_research_projects_tenant_id", "research_projects", ["tenant_id"])
+        # The ORM marks owner_user_id and created_at index=True as well; this
+        # revision created only the tenant_id index. The gap stayed invisible
+        # for as long as CI fell back to create_all, which builds every index
+        # the models declare. scripts/check_migrated_schema.py now compares
+        # indexes, so a repeat of this fails the build.
+        op.create_index(
+            "ix_research_projects_owner_user_id", "research_projects", ["owner_user_id"]
+        )
+        op.create_index(
+            "ix_research_projects_created_at", "research_projects", ["created_at"]
+        )
 
     if not _table_exists(bind, "project_members"):
         op.create_table(
@@ -89,6 +100,17 @@ def upgrade() -> None:
             "ix_webhook_delivery_logs_idempotency_key",
             "webhook_delivery_logs",
             ["idempotency_key"],
+        )
+        op.create_index(
+            "ix_webhook_delivery_logs_user_id", "webhook_delivery_logs", ["user_id"]
+        )
+        op.create_index(
+            "ix_webhook_delivery_logs_event", "webhook_delivery_logs", ["event"]
+        )
+        op.create_index(
+            "ix_webhook_delivery_logs_created_at",
+            "webhook_delivery_logs",
+            ["created_at"],
         )
 
 
